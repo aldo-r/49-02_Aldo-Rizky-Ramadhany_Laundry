@@ -16,24 +16,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Akun Admin
-        User::firstOrCreate(
-            ['email' => 'admin@farm.com'],
-            [
-                'name'     => 'Admin',
-                'password' => Hash::make('password'),
-                'role'     => 'admin',
-            ]
-        );
+        User::factory()->create([
+            'name'     => 'Admin',
+            'email'    => 'admin@farm.com',
+            'password' => Hash::make('password'),
+            'role'     => 'admin',
+        ]);
 
-        // Akun User Biasa
-        User::firstOrCreate(
-            ['email' => 'user@farm.com'],
-            [
-                'name'     => 'User Biasa',
-                'password' => Hash::make('password'),
-                'role'     => 'user',
-            ]
-        );
+        User::factory()->create([
+            'name'     => 'User Biasa',
+            'email'    => 'user@farm.com',
+            'password' => Hash::make('password'),
+            'role'     => 'user',
+        ]);
+
+        User::factory(10)->create([
+            'role' => 'user',
+        ]);
     }
 }
